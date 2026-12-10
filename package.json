@@ -1,0 +1,11 @@
+{
+  "name": "tll-codegeist26-geo-context-forge",
+  "version": "1.0.0",
+  "description": "Atlassian Forge Rovo Agent + MCP Server transforming Confluence specs & Jira Teamwork Graph threads into AI-citable GEO llms.txt v2 and Schema.org JSON-LD.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node --test test/codegeist_geo_context.test.mjs"
+  },
+  "license": "MIT"
+}

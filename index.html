@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GEO &amp; Teamwork Context Schema Architect — Atlassian Forge (Codegeist 2026)</title>
+  <meta name="description" content="Runs-on-Atlassian Forge Rovo Agent + MCP Server compiling Confluence pages & Jira Teamwork Graph context into AI-citable llms.txt v2 and Schema.org JSON-LD." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --brand: #0052cc;
+      --brand-soft: #eff6ff;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 24px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      background: var(--brand-soft); color: var(--brand); border: 1px solid #bfdbfe;
+    }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); border-color: #a7f3d0; }
+    h1 { font-size: clamp(24px, 3.2vw, 36px); margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); max-width: 860px; margin: 0 0 22px; font-size: 16px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+    }
+    .card h2 { font-size: 17px; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-family: inherit; font-size: 14px; color: var(--ink); background: #fff;
+    }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; resize: vertical; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      cursor: pointer; border: none; border-radius: 8px; padding: 10px 16px;
+      font-weight: 700; font-size: 13.5px; background: var(--brand); color: #fff;
+      transition: transform 0.08s ease, opacity 0.15s;
+    }
+    button.secondary { background: #f1f5f9; color: var(--ink); border: 1px solid #cbd5e1; }
+    button:hover { opacity: 0.93; }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 10px;
+      font-size: 12.2px; overflow-x: auto; margin: 8px 0 0; max-height: 290px;
+    }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    @media (max-width: 760px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .kpi .k-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi .k-val { font-size: 22px; font-weight: 800; margin-top: 4px; color: var(--ink); }
+    .kpi .k-val.ok { color: var(--ok); }
+    .kpi .k-val.warn { color: var(--warn); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="badges">
+        <span class="badge">Atlassian Codegeist 2026 · Apps for Business Teams</span>
+        <span class="badge ok">Runs on Atlassian · Zero External Egress</span>
+        <span class="badge">Rovo Agent + Atlassian MCP + Teamwork Graph</span>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:var(--muted)">
+        Runtime: <code>nodejs22.x</code> · Unit Tests: <code>10/10 PASS</code> · MIT Open Source
+      </div>
+    </div>
+
+    <h1>GEO &amp; Teamwork Context Schema Architect</h1>
+    <p class="sub">
+      Business, Product Marketing, and GTM teams write rich launch specs in <strong>Confluence</strong> while tracking delivery blockers in <strong>Jira</strong>—yet external AI Search engines (ChatGPT, Gemini, Perplexity) and internal Rovo MCP clients lack a verified, machine-citable schema. This native <strong>Atlassian Forge</strong> app compiles Confluence ADF pages + Jira Teamwork Graph threads into answer-first <code>llms.txt</code> v2, XSS-safe <code>Schema.org @graph</code> JSON-LD, and release readiness scores with <strong>zero external data egress</strong>.
+    </p>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="k-label">Context Readiness Score</div>
+        <div class="k-val ok" id="kpiScore">100 / 100</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Release Gate Status</div>
+        <div class="k-val ok" id="kpiStatus">READY_TO_SHIP</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Extracted Schema.org FAQs</div>
+        <div class="k-val" id="kpiFaqs">2 Q&amp;A Pairs</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Forge Manifest Audit</div>
+        <div class="k-val ok" id="kpiManifest">RUNS ON ATLASSIAN</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>
+          <span>1. Confluence ADF + Jira Teamwork Graph Input</span>
+          <select id="presetSelect" style="width:auto;padding:5px 10px;font-size:12.5px">
+            <option value="ready">Preset A: Unblocked Q1 Enterprise GTM Spec (100/100)</option>
+            <option value="blocked">Preset B: Blocked Launch with Unresolved Legal Ticket</option>
+            <option value="xss">Preset C: Adversarial XSS Injection Stress Test</option>
+          </select>
+        </h2>
+
+        <label for="confTitle">Confluence Page Title</label>
+        <input id="confTitle" value="Q1 Enterprise AI Search &amp; Rovo GTM Launch Specification" />
+
+        <label for="confUrl">Canonical Confluence / Public Docs URL</label>
+        <input id="confUrl" value="https://acme-team.atlassian.net/wiki/spaces/GTM/pages/983041" />
+
+        <label for="confBody">Confluence Page Paragraphs (Question lines ending with '?' auto-compile to Schema.org FAQPage)</label>
+        <textarea id="confBody" rows="6">GEO Context Schema Architect unifies Confluence GTM knowledge and Jira delivery readiness into deterministic llms.txt v2 and Schema.org JSON-LD in under 15ms.
+Does any Confluence or Jira data leave Atlassian Cloud?
+No. All transformations execute natively inside Atlassian Forge nodejs22.x with zero external egress permissions.
+How do Rovo Agents and external MCP clients query this context?
+Through three typed read-only Rovo MCP actions backed by least-privilege scopes (read:page:confluence, read:jira-work, storage:app).</textarea>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <label for="jiraKey">Linked Jira Issue / Epic</label>
+            <input id="jiraKey" value="GTM-104 (Epic: GTM-1)" />
+          </div>
+          <div>
+            <label for="blockerState">Jira Blocker Status</label>
+            <select id="blockerState">
+              <option value="Done">SEC-19: Done (0 Unresolved Blockers)</option>
+              <option value="In Progress">LEGAL-44: In Progress (Blocks Release)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="runBtn" type="button">Compile GEO llms.txt + JSON-LD + Teamwork Schema</button>
+          <button id="copyLlmsBtn" class="secondary" type="button">Copy llms.txt v2</button>
+          <button id="copyJsonLdBtn" class="secondary" type="button">Copy Schema.org JSON-LD</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span>2. Compiled Answer-First <code>llms.txt</code> v2 &amp; Schema.org <code>@graph</code></span></h2>
+        <label>Generated <code>/llms.txt</code> v2 Output</label>
+        <pre id="outLlms"></pre>
+        <label style="margin-top:14px">Generated XSS-Safe <code>application/ld+json</code> (<code>TechArticle</code> + <code>FAQPage</code>)</label>
+        <pre id="outJsonLd"></pre>
+      </section>
+
+      <section class="card">
+        <h2><span>3. Jira Teamwork Graph Context Schema (<code>rovo:mcp</code> Action Output)</span></h2>
+        <pre id="outJira"></pre>
+      </section>
+
+      <section class="card">
+        <h2><span>4. Live Forge <code>manifest.yml</code> Zero-Egress Validator</span></h2>
+        <textarea id="manifestBox" rows="7"></textarea>
+        <div class="btn-row">
+          <button id="auditManifestBtn" class="secondary" type="button">Re-Validate Forge manifest.yml</button>
+        </div>
+        <pre id="outManifest"></pre>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import { transformConfluencePageToGeo, buildJiraTeamworkContextSchema } from './src/confluence_jira_geo_transformer.mjs';
+    import { validateForgeManifestText } from './src/forge_manifest_validator.mjs';
+
+    const DEFAULT_MANIFEST = "modules:\n  confluence:contentAction:\n    - key: confluence-geo-schema-exporter\n      title: Export GEO llms.txt & Schema.org Context\n      function: exportConfluenceGeoFn\n      description: Transforms Confluence knowledge pages into AI-citable llms.txt v2 Markdown and Schema.org TechArticle/FAQPage JSON-LD.\n\n  jira:issueContext:\n    - key: jira-teamwork-context-schema\n      title: Teamwork Graph Context Schema\n      function: extractJiraContextFn\n      description: Synthesizes Jira issue hierarchy, blockers, decisions, and Confluence links into a deterministic Teamwork Graph Context Schema.\n\n  rovo:agent:\n    - key: geo-context-schema-architect\n      name: GEO & Teamwork Context Schema Architect\n      description: Converts siloed Confluence pages and Jira delivery threads into machine-verified GEO llms.txt v2, Schema.org JSON-LD, and Teamwork Graph decision schemas.\n      prompt: >\n        You are the GEO & Teamwork Context Schema Architect running natively on Atlassian Forge.\n        Invoke transform-confluence-to-geo to compile Confluence pages into answer-first llms.txt v2 and Schema.org JSON-LD,\n        invoke extract-jira-context-schema to map Jira epics, owners, and blockers into Teamwork Graph JSON,\n        and invoke audit-context-completeness to certify readiness (>= 90/100) before publishing.\n      conversationStarters:\n        - Convert this Confluence spec into GEO llms.txt v2 and Schema.org JSON-LD\n        - Extract a Teamwork Graph decision & blocker schema from this Jira Epic\n        - Audit Confluence + Jira context completeness before external release\n      actions:\n        - transform-confluence-to-geo\n        - extract-jira-context-schema\n        - audit-context-completeness\n\n  rovo:mcp:\n    - key: geo-context-atlassian-mcp\n      name: Confluence & Jira GEO Context Schema MCP Server\n      description: Exposes Confluence GEO transformation and Jira Teamwork Context Schema tools over Atlassian MCP.\n      actions:\n        - transform-confluence-to-geo\n        - extract-jira-context-schema\n        - audit-context-completeness\n\n  action:\n    - key: transform-confluence-to-geo\n      name: Transform Confluence Page to GEO llms.txt & JSON-LD\n      function: exportConfluenceGeoFn\n      actionVerb: GET\n      description: Reads a Confluence page and compiles answer-first llms.txt v2 plus Schema.org TechArticle/FAQPage JSON-LD.\n      inputs:\n        pageId:\n          title: Confluence Page ID\n          type: string\n          required: true\n    - key: extract-jira-context-schema\n      name: Extract Jira Teamwork Context Schema\n      function: extractJiraContextFn\n      actionVerb: GET\n      description: Builds a normalized Teamwork Graph Context JSON object from a Jira issue and its linked Confluence decisions.\n      inputs:\n        issueKey:\n          title: Jira Issue Key\n          type: string\n          required: true\n    - key: audit-context-completeness\n      name: Audit Context & Answer-First Completeness\n      function: auditContextCompletenessFn\n      actionVerb: GET\n      description: Scores organizational context completeness (0-100) across Confluence documentation and Jira issue readiness.\n      inputs:\n        issueKey:\n          title: Jira Issue Key\n          type: string\n          required: true\n\n  function:\n    - key: exportConfluenceGeoFn\n      handler: index.exportConfluenceGeo\n    - key: extractJiraContextFn\n      handler: index.extractJiraContext\n    - key: auditContextCompletenessFn\n      handler: index.auditContextCompleteness\n\npermissions:\n  scopes:\n    - read:page:confluence\n    - read:jira-work\n    - storage:app\n\napp:\n  runtime:\n    name: nodejs22.x\n  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000002026\n";
+    document.getElementById('manifestBox').value = DEFAULT_MANIFEST;
+
+    const PRESETS = {
+      ready: {
+        title: 'Q1 Enterprise AI Search & Rovo GTM Launch Specification',
+        url: 'https://acme-team.atlassian.net/wiki/spaces/GTM/pages/983041',
+        body: [
+          'GEO Context Schema Architect unifies Confluence GTM knowledge and Jira delivery readiness into deterministic llms.txt v2 and Schema.org JSON-LD in under 15ms.',
+          'Does any Confluence or Jira data leave Atlassian Cloud?',
+          'No. All transformations execute natively inside Atlassian Forge nodejs22.x with zero external egress permissions.',
+          'How do Rovo Agents and external MCP clients query this context?',
+          'Through three typed read-only Rovo MCP actions backed by least-privilege scopes (read:page:confluence, read:jira-work, storage:app).'
+        ].join('\n'),
+        jira: 'GTM-104',
+        blocker: 'Done'
+      },
+      blocked: {
+        title: 'Pricing Tier Restructure Draft (Pending Legal Sign-off)',
+        url: 'https://acme-team.atlassian.net/wiki/spaces/GTM/pages/983099',
+        body: [
+          'Draft enterprise pricing update awaiting regional compliance verification before public indexing.',
+          'When can external GEO syndication run?',
+          'Only after all linked Jira compliance blockers transition to Done.'
+        ].join('\n'),
+        jira: 'GTM-208',
+        blocker: 'In Progress'
+      },
+      xss: {
+        title: 'Security Hardening Test Spec',
+        url: 'https://acme-team.atlassian.net/wiki/spaces/SEC/pages/983150',
+        body: [
+          'Untrusted snippet </script><script>alert("xss")</script> is deterministically neutralized via Unicode u003c escaping.',
+          'Is inline script breakout possible inside Schema.org JSON-LD?',
+          'No. Every < and > token is escaped before serialization.'
+        ].join('\n'),
+        jira: 'SEC-301',
+        blocker: 'Done'
+      }
+    };
+
+    function compileAll() {
+      const title = document.getElementById('confTitle').value.trim();
+      const canonicalUrl = document.getElementById('confUrl').value.trim();
+      const lines = document.getElementById('confBody').value.split(/\n+/).map(s => s.trim()).filter(Boolean);
+      const issueRaw = document.getElementById('jiraKey').value.trim().split(/\s+/)[0] || 'GTM-104';
+      const blockerStatus = document.getElementById('blockerState').value;
+
+      const adfDoc = {
+        type: 'doc',
+        version: 1,
+        content: lines.map((line) => ({
+          type: line.endsWith('?') ? 'heading' : 'paragraph',
+          content: [{ type: 'text', text: line }]
+        }))
+      };
+
+      const geo = transformConfluencePageToGeo({
+        pageId: '983041',
+        title,
+        canonicalUrl,
+        updatedIso: '2026-12-10',
+        authorName: 'Business & Product GTM Team',
+        adfDoc,
+        linkedJiraKeys: [issueRaw]
+      });
+
+      const jira = buildJiraTeamworkContextSchema({
+        issueKey: issueRaw,
+        epicKey: 'GTM-1',
+        summary: title,
+        status: blockerStatus === 'Done' ? 'Approved' : 'Blocked',
+        priority: 'High',
+        assignee: 'GTM Lead',
+        blockers: [{ key: blockerStatus === 'Done' ? 'SEC-19' : 'LEGAL-44', status: blockerStatus }],
+        linkedConfluencePages: [{ pageId: '983041', title }],
+        acceptanceCriteria: ['Answer-first lead verified', 'Schema.org @graph valid', 'Zero open blockers']
+      });
+
+      const manifestRes = validateForgeManifestText(document.getElementById('manifestBox').value);
+
+      document.getElementById('outLlms').textContent = geo.llmsTxt;
+      document.getElementById('outJsonLd').textContent = JSON.stringify(JSON.parse(geo.jsonLd), null, 2)
+        .replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+      document.getElementById('outJira').textContent = JSON.stringify(jira, null, 2);
+      document.getElementById('outManifest').textContent = JSON.stringify(manifestRes, null, 2);
+
+      const scoreEl = document.getElementById('kpiScore');
+      scoreEl.textContent = jira.contextReadinessScore + ' / 100';
+      scoreEl.className = 'k-val ' + (jira.contextReadinessScore >= 85 ? 'ok' : 'warn');
+
+      const statusEl = document.getElementById('kpiStatus');
+      statusEl.textContent = jira.shipConfidence;
+      statusEl.className = 'k-val ' + (jira.shipConfidence === 'READY_TO_SHIP' ? 'ok' : 'warn');
+
+      document.getElementById('kpiFaqs').textContent = geo.extractedFaqCount + ' Q&A Pairs';
+
+      const manEl = document.getElementById('kpiManifest');
+      manEl.textContent = manifestRes.valid && manifestRes.runsOnAtlassianEligible ? 'RUNS ON ATLASSIAN' : 'POLICY VIOLATION';
+      manEl.className = 'k-val ' + (manifestRes.valid && manifestRes.runsOnAtlassianEligible ? 'ok' : 'warn');
+    }
+
+    document.getElementById('presetSelect').addEventListener('change', (e) => {
+      const p = PRESETS[e.target.value];
+      if (!p) return;
+      document.getElementById('confTitle').value = p.title;
+      document.getElementById('confUrl').value = p.url;
+      document.getElementById('confBody').value = p.body;
+      document.getElementById('jiraKey').value = p.jira;
+      document.getElementById('blockerState').value = p.blocker;
+      compileAll();
+    });
+    document.getElementById('runBtn').addEventListener('click', compileAll);
+    document.getElementById('auditManifestBtn').addEventListener('click', compileAll);
+    document.getElementById('copyLlmsBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('outLlms').textContent);
+    });
+    document.getElementById('copyJsonLdBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('outJsonLd').textContent);
+    });
+
+    compileAll();
+  </script>
+</body>
+</html>

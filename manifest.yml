@@ -1,0 +1,90 @@
+modules:
+  confluence:contentAction:
+    - key: confluence-geo-schema-exporter
+      title: Export GEO llms.txt & Schema.org Context
+      function: exportConfluenceGeoFn
+      description: Transforms Confluence knowledge pages into AI-citable llms.txt v2 Markdown and Schema.org TechArticle/FAQPage JSON-LD.
+
+  jira:issueContext:
+    - key: jira-teamwork-context-schema
+      title: Teamwork Graph Context Schema
+      function: extractJiraContextFn
+      description: Synthesizes Jira issue hierarchy, blockers, decisions, and Confluence links into a deterministic Teamwork Graph Context Schema.
+
+  rovo:agent:
+    - key: geo-context-schema-architect
+      name: GEO & Teamwork Context Schema Architect
+      description: Converts siloed Confluence pages and Jira delivery threads into machine-verified GEO llms.txt v2, Schema.org JSON-LD, and Teamwork Graph decision schemas.
+      prompt: >
+        You are the GEO & Teamwork Context Schema Architect running natively on Atlassian Forge.
+        Invoke transform-confluence-to-geo to compile Confluence pages into answer-first llms.txt v2 and Schema.org JSON-LD,
+        invoke extract-jira-context-schema to map Jira epics, owners, and blockers into Teamwork Graph JSON,
+        and invoke audit-context-completeness to certify readiness (>= 90/100) before publishing.
+      conversationStarters:
+        - Convert this Confluence spec into GEO llms.txt v2 and Schema.org JSON-LD
+        - Extract a Teamwork Graph decision & blocker schema from this Jira Epic
+        - Audit Confluence + Jira context completeness before external release
+      actions:
+        - transform-confluence-to-geo
+        - extract-jira-context-schema
+        - audit-context-completeness
+
+  rovo:mcp:
+    - key: geo-context-atlassian-mcp
+      name: Confluence & Jira GEO Context Schema MCP Server
+      description: Exposes Confluence GEO transformation and Jira Teamwork Context Schema tools over Atlassian MCP.
+      actions:
+        - transform-confluence-to-geo
+        - extract-jira-context-schema
+        - audit-context-completeness
+
+  action:
+    - key: transform-confluence-to-geo
+      name: Transform Confluence Page to GEO llms.txt & JSON-LD
+      function: exportConfluenceGeoFn
+      actionVerb: GET
+      description: Reads a Confluence page and compiles answer-first llms.txt v2 plus Schema.org TechArticle/FAQPage JSON-LD.
+      inputs:
+        pageId:
+          title: Confluence Page ID
+          type: string
+          required: true
+    - key: extract-jira-context-schema
+      name: Extract Jira Teamwork Context Schema
+      function: extractJiraContextFn
+      actionVerb: GET
+      description: Builds a normalized Teamwork Graph Context JSON object from a Jira issue and its linked Confluence decisions.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+    - key: audit-context-completeness
+      name: Audit Context & Answer-First Completeness
+      function: auditContextCompletenessFn
+      actionVerb: GET
+      description: Scores organizational context completeness (0-100) across Confluence documentation and Jira issue readiness.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+
+  function:
+    - key: exportConfluenceGeoFn
+      handler: index.exportConfluenceGeo
+    - key: extractJiraContextFn
+      handler: index.extractJiraContext
+    - key: auditContextCompletenessFn
+      handler: index.auditContextCompleteness
+
+permissions:
+  scopes:
+    - read:page:confluence
+    - read:jira-work
+    - storage:app
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000002026
